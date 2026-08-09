@@ -1,0 +1,16 @@
+{
+  "name": "talk2me",
+  "version": "1.0.0",
+  "description": "Talk2Me - Social Messaging App",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && node index.js",
+    "dev:client": "cd client && npx vite --host 0.0.0.0 --port 5173",
+    "build": "cd client && npx vite build",
+    "start": "cd server && NODE_ENV=production node index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
