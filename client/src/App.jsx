@@ -4,6 +4,7 @@ import useStore from './store';
 import AuthPage from './app/auth/AuthPage';
 import MainLayout from './components/common/MainLayout';
 import LoadingScreen from './components/ui/LoadingScreen';
+import InstallPrompt from './components/common/InstallPrompt';
 
 export default function App() {
   const { isAuthenticated, authLoading, theme, initialize } = useStore();
@@ -22,6 +23,7 @@ export default function App() {
   return (
     <div className={`h-screen w-screen overflow-hidden ${theme === 'dark' ? 'dark' : ''}`}>
       {isAuthenticated ? <MainLayout /> : <AuthPage />}
+      <InstallPrompt />
       <Toaster
         position="top-center"
         toastOptions={{

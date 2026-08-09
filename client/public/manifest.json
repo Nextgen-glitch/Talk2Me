@@ -1,0 +1,40 @@
+{
+  "name": "Talk2Me",
+  "short_name": "Talk2Me",
+  "description": "Social messaging app — connect with anyone, anywhere",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111b21",
+  "theme_color": "#25D366",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["social", "communication"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New Chat",
+      "url": "/?action=new-chat",
+      "description": "Start a new conversation"
+    },
+    {
+      "name": "Status",
+      "url": "/?tab=status",
+      "description": "View status updates"
+    }
+  ]
+}
