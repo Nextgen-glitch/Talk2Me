@@ -1,7 +1,7 @@
 const express = require('express');
 const { authMiddleware } = require('../middleware/auth');
 
-module.exports = function(db) {
+module.exports = function(db, config = {}) {
   const router = express.Router();
 
   router.get('/', authMiddleware, (req, res) => {

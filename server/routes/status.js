@@ -3,7 +3,7 @@ const { v4: uuidv4 } = require('uuid');
 const { authMiddleware } = require('../middleware/auth');
 const { upload, getMediaUrl } = require('../utils/upload');
 
-module.exports = function(db) {
+module.exports = function(db, config = {}) {
   const router = express.Router();
 
   // Get status feed

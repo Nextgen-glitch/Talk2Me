@@ -6,8 +6,13 @@ const { authMiddleware } = require('../middleware/auth');
 const { upload, getMediaUrl } = require('../utils/upload');
 const { createDefaultSettings } = require('../db/schema');
 
-module.exports = function(db) {
+module.exports = function(db, config = {}) {
   const router = express.Router();
+  const bcryptSaltRounds = config.BCRYPT_SALT_ROUNDS || 10;
+
+  // Configure JWT
+  const jwt = require('../utils/jwt');
+  jwt.configure(config.JWT_SECRET, config.JWT_EXPIRES_IN);
 
   // Register
   router.post('/register', async (req, res) => {
@@ -32,7 +37,7 @@ module.exports = function(db) {
       }
 
       const id = uuidv4();
-      const password_hash = await bcrypt.hash(password, 10);
+      const password_hash = await bcrypt.hash(password, bcryptSaltRounds);
 
       db.prepare(
         'INSERT INTO users (id, username, email, phone, password_hash, display_name) VALUES (?, ?, ?, ?, ?, ?)'

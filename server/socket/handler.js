@@ -4,7 +4,7 @@ const { verifyToken } = require('../utils/jwt');
 const onlineUsers = new Map();
 const typingUsers = new Map();
 
-function setupSocket(io, db) {
+function setupSocket(io, db, config = {}) {
   io.use((socket, next) => {
     const token = socket.handshake.auth.token;
     if (!token) return next(new Error('Authentication required'));
